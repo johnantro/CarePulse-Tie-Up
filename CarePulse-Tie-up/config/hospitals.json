@@ -1,0 +1,44 @@
+{
+  "Hosur": [
+    {
+      "name": "Kauvery Tie-Up Hosur",
+      "lat": 12.7409,
+      "lon": 77.8253,
+      "driver": "TN-70-EM-3019 (Arun)"
+    },
+    {
+      "name": "Hosur Govt Fallback (108)",
+      "lat": 12.735,
+      "lon": 77.83,
+      "driver": "TN-70-G-1080 (108 Unit)"
+    }
+  ],
+  "Salem": [
+    {
+      "name": "Kauvery Tie-Up Salem",
+      "lat": 11.6643,
+      "lon": 78.146,
+      "driver": "TN-30-EM-4012 (Murugan)"
+    },
+    {
+      "name": "Salem GH Fallback (108)",
+      "lat": 11.658,
+      "lon": 78.159,
+      "driver": "TN-30-G-1081 (108 Unit)"
+    }
+  ],
+  "Chennai": [
+    {
+      "name": "MIOT Tie-Up Chennai",
+      "lat": 13.023,
+      "lon": 80.185,
+      "driver": "TN-01-EM-2091 (Karthik)"
+    },
+    {
+      "name": "RGGGH Fallback (108)",
+      "lat": 13.0816,
+      "lon": 80.2755,
+      "driver": "TN-01-G-1084 (108 Unit)"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-29T17:10:24.940355+00:00",
+  "city": "Salem",
+  "address": "Near Main Bus Stand, Salem",
+  "agreement_id": "AGR-2027-09",
+  "patient_name": "sibbing",
+  "blood_group": "O+",
+  "symptoms": "Sudden chest pain and sweating",
+  "risk": "CRITICAL",
+  "hospital": "Kauvery Tie-Up Salem",
+  "hospital_lat": 11.6643,
+  "hospital_lon": 78.146,
+  "driver": "TN-30-EM-4012 (Murugan)",
+  "lat": 11.6643,
+  "lon": 78.146,
+  "maps_url": "https://maps.google.com/?q=11.6643,78.146",
+  "lang": "English",
+  "opening_line": "Stay calm. Kauvery Tie-Up Salem and ambulance TN-30-EM-4012 (Murugan) have been alerted. Sit upright.",
+  "cooldown_script": "1. Breathing: Inhale for 4 seconds, exhale slowly for 4 seconds. 2. Posture: Sit upright and loosen tight clothing. 3. Safety: Do not walk alone; stay near someone who can help. 4. Readiness: Keep your Agreement ID, ID card, and medicines ready.",
+  "full_patient_script": "Stay calm. Kauvery Tie-Up Salem and ambulance TN-30-EM-4012 (Murugan) have been alerted. Sit upright. 1. Breathing: Inhale for 4 seconds, exhale slowly for 4 seconds. 2. Posture: Sit upright and loosen tight clothing. 3. Safety: Do not walk alone; stay near someone who can help. 4. Readiness: Keep your Agreement ID, ID card, and medicines ready.",
+  "driver_brief": "CRITICAL alert for sibbing. Agreement AGR-2027-09. Destination Kauvery Tie-Up Salem.",
+  "driver_status": "RINGING_DRIVER",
+  "hospital_status": "ALERT_RINGING",
+  "er_checklist": {
+    "icu_bed": false,
+    "blood_bank": false,
+    "trauma_team": false
+  }
+}
