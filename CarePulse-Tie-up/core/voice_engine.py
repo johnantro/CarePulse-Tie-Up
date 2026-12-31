@@ -73,3 +73,15 @@ def play_voice_guide(text: str, lang: str, api_key: str, voice_id: str) -> None:
     if not played:
         browser_speak(text, "ta-IN" if lang == "Tamil" else "en-IN")
         st.caption("Engine: Browser SpeechSynthesis Fallback")
+def stop_browser_speech() -> None:
+    components.html(
+        """
+        <script>
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        </script>
+        """,
+        height=0,
+    )
+
