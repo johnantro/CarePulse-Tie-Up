@@ -1,35 +1,77 @@
 import streamlit as st
 
-HUD_CSS = """
+HOSPITAL_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Space Grotesk', sans-serif;
+/* Force light clinical text colors everywhere so nothing hides in dark mode */
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMarkdownContainer"],
+p, span, label, div, h1, h2, h3, h4, h5, h6, li {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: #064e3b !important;
 }
+
 code, .mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', monospace !important;
+    color: #065f46 !important;
+    background: #d1fae5 !important;
+    padding: 2px 6px;
+    border-radius: 6px;
 }
+
+/* Hospital Green Soft Clinical Background */
+.stApp {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.14), transparent 55%),
+        linear-gradient(180deg, #ecfdf5 0%, #d1fae5 50%, #e6f7f1 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Center Hospital Plus (+) Watermark */
+.stApp::before {
+    content: "✚";
+    position: fixed;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 340px;
+    font-weight: 800;
+    color: rgba(5, 150, 105, 0.09);
+    pointer-events: none;
+    z-index: 0;
+    line-height: 1;
+}
+
 .block-container {
-    padding-top: 1.0rem;
+    position: relative;
+    z-index: 1;
+    padding-top: 1.1rem;
     padding-bottom: 2.5rem;
 }
+
+/* Top Hospital Command Banner */
 .hud-banner {
-    background: linear-gradient(120deg, #0b1324 0%, #162238 55%, #2a111a 100%);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: linear-gradient(125deg, #065f46 0%, #047857 55%, #059669 100%) !important;
     border-radius: 16px;
-    padding: 18px 22px;
+    padding: 20px 24px;
     margin-bottom: 14px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 10px 26px rgba(6, 95, 70, 0.24);
+    border: 2px solid #34d399;
+}
+.hud-banner, .hud-banner * {
+    color: #ffffff !important;
 }
 .hud-title {
-    font-size: 1.65rem;
-    font-weight: 700;
+    font-size: 1.7rem;
+    font-weight: 800;
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 .hud-sub {
-    color: #9fb3c8;
-    font-size: 0.9rem;
+    color: #d1fae5 !important;
+    font-size: 0.92rem;
     margin-top: 4px;
 }
 .pill-row {
@@ -42,14 +84,16 @@ code, .mono {
     padding: 4px 12px;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 600;
-    border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.06);
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff !important;
 }
-.pill-crit { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fecaca; }
-.pill-ok   { background: rgba(34,197,94,0.2);  border-color: #22c55e; color: #bbf7d0; }
-.pill-warn { background: rgba(245,158,11,0.2); border-color: #f59e0b; color: #fde68a; }
+.pill-crit { background: #dc2626 !important; border-color: #fecaca !important; }
+.pill-ok   { background: #15803d !important; border-color: #bbf7d0 !important; }
+.pill-warn { background: #d97706 !important; border-color: #fde68a !important; }
 
+/* 4-Step Pipeline Boxes */
 .step-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -57,19 +101,57 @@ code, .mono {
     margin: 10px 0 18px 0;
 }
 .step-box {
-    background: #0f172a;
-    border: 1px solid #1e293b;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid #6ee7b7;
+    border-left: 5px solid #059669;
     border-radius: 12px;
-    padding: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 12px rgba(6, 95, 70, 0.08);
 }
-.step-done { border-color: #22c55e; box-shadow: inset 0 0 0 1px rgba(34,197,94,0.35); }
-.step-active { border-color: #ef4444; box-shadow: inset 0 0 0 1px rgba(239,68,68,0.45); }
+.step-box b {
+    color: #064e3b !important;
+    font-size: 0.95rem;
+}
+.step-box span {
+    color: #047857 !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+.step-done {
+    border-left-color: #16a34a !important;
+    background: #dcfce7 !important;
+}
+.step-active {
+    border-left-color: #dc2626 !important;
+    background: #fee2e2 !important;
+}
+.step-active b {
+    color: #991b1b !important;
+}
+
+/* Sidebar & Buttons readability */
+section[data-testid="stSidebar"] {
+    background: #f0fdf4 !important;
+    border-right: 1px solid #a7f3d0;
+}
+.stButton > button {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+.stButton > button[kind="primary"] {
+    background: #059669 !important;
+    border-color: #047857 !important;
+    color: #ffffff !important;
+}
+.stButton > button[kind="primary"] * {
+    color: #ffffff !important;
+}
 </style>
 """
 
 
 def inject_hud_theme() -> None:
-    st.markdown(HUD_CSS, unsafe_allow_html=True)
+    st.markdown(HOSPITAL_CSS, unsafe_allow_html=True)
 
 
 def render_command_banner(agreement_id: str, city: str, hospital: str, driver_status: str, hosp_status: str) -> None:
@@ -78,10 +160,10 @@ def render_command_banner(agreement_id: str, city: str, hospital: str, driver_st
     st.markdown(
         f"""
         <div class="hud-banner">
-            <div class="hud-title">CarePulse Tie-Up <span class="mono" style="font-size:0.92rem;color:#38bdf8;">// COMMAND GRID</span></div>
-            <div class="hud-sub">Agreement-Linked Dispatch • Old-to-Cooldown Voice • Privacy GPS Lock • ER Readiness</div>
+            <div class="hud-title">✚ CarePulse Tie-Up <span style="font-size:0.9rem;opacity:0.9;">| HOSPITAL EMERGENCY GRID</span></div>
+            <div class="hud-sub">Clinical Emergency Dispatch • Patient Cooldown Voice • Privacy GPS Lock • ER Readiness</div>
             <div class="pill-row">
-                <span class="pill mono">ID: {agreement_id}</span>
+                <span class="pill">ID: {agreement_id}</span>
                 <span class="pill">Zone: {city}</span>
                 <span class="pill">Tie-Up: {hospital}</span>
                 <span class="pill {d_cls}">Driver: {driver_status}</span>
@@ -101,10 +183,10 @@ def render_pipeline(has_dispatch: bool, driver_status: str, hosp_status: str) ->
     st.markdown(
         f"""
         <div class="step-grid">
-            <div class="step-box {s1}"><b>01. Tie-Up Alert</b><br><span style="color:#94a3b8;font-size:0.82rem;">Patient + Voice</span></div>
-            <div class="step-box {s2}"><b>02. Driver Siren</b><br><span style="color:#94a3b8;font-size:0.82rem;">32s Ring / Ack</span></div>
-            <div class="step-box {s3}"><b>03. GPS Unlock</b><br><span style="color:#94a3b8;font-size:0.82rem;">Post-Accept Only</span></div>
-            <div class="step-box {s4}"><b>04. ER Readiness</b><br><span style="color:#94a3b8;font-size:0.82rem;">Hospital Desk</span></div>
+            <div class="step-box {s1}"><b>01. Tie-Up Alert</b><br><span>Patient + Voice</span></div>
+            <div class="step-box {s2}"><b>02. Driver Siren</b><br><span>32s Ring / Ack</span></div>
+            <div class="step-box {s3}"><b>03. GPS Unlock</b><br><span>Post-Accept Only</span></div>
+            <div class="step-box {s4}"><b>04. ER Readiness</b><br><span>Hospital Desk</span></div>
         </div>
         """,
         unsafe_allow_html=True,
